@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>respira. | bem-estar e meditação</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav id="inicio">
+      <b class="m" style="font-size: 2.2rem">respira.</b>
+      <div>
+        <a href="#inicio">Início</a><a href="#praticas">Práticas</a
+        ><a href="#cantinho">Meu cantinho</a><a href="#planner">Planner</a
+        ><a href="#contato">Contato</a
+        ><button id="mudo" aria-pressed="false">🔔 sons</button
+        ><button id="abrir">⚙ Personalizar</button>
+      </div>
+      <a class="b" href="#cantinho">Começar</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>Cuide de você, um dia de cada vez</h1>
+        <p>
+          Meditação, movimento e boas noites de sono em um só lugar, no seu
+          ritmo.
+        </p>
+        <div class="row">
+          <a class="b r" style="text-decoration: none" href="#meditar"
+            >Começar agora</a
+          ><a class="b l" style="text-decoration: none" href="#praticas"
+            >Ver práticas</a
+          >
+        </div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 480 480" aria-hidden="true">
+          <circle cx="240" cy="220" r="200" fill="#d9cbe3" />
+          <circle cx="240" cy="220" r="125" fill="#e8a0a8" />
+          <circle cx="240" cy="220" r="75" fill="#f3c6cb" />
+          <circle cx="240" cy="220" r="34" fill="#fbf3ec" />
+          <path
+            fill="#f6dda4"
+            d="M432 10a34 34 0 1 0 22 52a28 28 0 0 1-22-52ZM40 20q4 22 22 24q-18 4-22 26q-4-22-22-26q18-2 22-24Z"
+          />
+          <g stroke="#3b2a45" stroke-width="3">
+            <path
+              fill="#8fb59a"
+              d="M60 420q-50-10-35-60q35 10 35 60q45-10 40-60q-35 5-40 60q-25-40 0-78q28 35 0 78Z"
+            />
+            <path fill="#e8a0a8" d="M32 420h56l-8 44H40Z" />
+            <path
+              fill="#e8a0a8"
+              d="M420 410c-34-22-14-48 0-28c14-20 34 6 0 28Z"
+            />
+          </g>
+          <use href="#gato" x="250" y="400" width="120" height="62" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="night" id="cantinho">
+      <div class="flags" aria-hidden="true"></div>
+      <h2 id="oi">boa noite, como você está?</h2>
+      <p id="data" style="margin-bottom: 28px"></p>
+      <div class="grid">
+        <div class="c but">
+          <h3>Meu dia ☼</h3>
+          <progress
+            id="dp"
+            max="1"
+            value="0"
+            aria-label="Progresso do dia"
+          ></progress>
+          <ul class="lista" id="resumo"></ul>
+        </div>
+        <div class="c">
+          <h3>Cuidados de hoje 🌿</h3>
+          <div id="cuidados"></div>
+        </div>
+        <div class="c sage">
+          <h3>Pausa para respirar ♡</h3>
+          <div class="row" style="align-items: center; gap: 24px">
+            <div class="orb"><i id="bola"></i></div>
+            <div>
+              <div class="big" id="tempo">04:00</div>
+              <p id="fase" aria-live="polite">
+                inspire 4s · segure 4s · solte 6s
+              </p>
+            </div>
+          </div>
+          <button class="b" id="resp">Começar</button>
+        </div>
+        <div class="c lil">
+          <h3>Minha água 💧</h3>
+          <div class="cups" id="copos"></div>
+          <p id="agua"></p>
+        </div>
+        <div class="c">
+          <h3>Como foi seu dia? ✦</h3>
+          <div class="moods" id="humor"></div>
+          <p id="hmsg" aria-live="polite"></p>
+        </div>
+        <div class="c">
+          <h3>Diário ♡</h3>
+          <textarea
+            id="diario"
+            rows="4"
+            aria-label="Diário"
+            placeholder="Uma coisa boa que aconteceu hoje foi..."
+          ></textarea>
+          <p id="salvo"></p>
+        </div>
+        <div>
+          <div class="win">
+            <svg class="cat" viewBox="0 0 110 56" aria-label="gatinho dormindo">
+              <symbol id="gato" viewBox="0 0 110 56">
+                <g fill="#f6dda4" stroke="#3b2a45" stroke-width="3">
+                  <path d="M30 53Q34 14 70 18q38 6 30 35Z" />
+                  <path
+                    d="M10 34l2-22l14 11q8-3 16 0l12-11l2 22q2 19-23 19Q8 53 10 34Z"
+                  />
+                </g>
+                <path
+                  fill="none"
+                  stroke="#3b2a45"
+                  stroke-width="2"
+                  d="M20 36q4 4 8 0m10 0q4 4 8 0"
+                />
+              </symbol>
+              <use href="#gato" />
+            </svg>
+          </div>
+          <p class="m" style="text-align: center; font-size: 1.8rem">
+            um chá quentinho?
+          </p>
+        </div>
+        <div class="c but note m">vá com calma hoje ☕</div>
+        <div class="c note m" style="background: var(--rose)">
+          você já fez bastante ♡
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #efe4f1" id="meditar">
+      <h2>Meditação e autocuidado ✦</h2>
+      <div class="grid">
+        <div class="c sage">
+          <h3>☾ Meditação</h3>
+          <p id="nome"></p>
+          <progress
+            id="prog"
+            max="1"
+            value="0"
+            aria-label="Progresso"
+          ></progress>
+          <p id="rel"></p>
+          <button class="chip" id="agendar">+ Pôr no planner de hoje</button>
+          <p id="guia" aria-live="polite">
+            Escolha uma prática e toque em Ouvir.
+          </p>
+          <div class="row">
+            <button class="b" data-pula="-15">↺ 15s</button
+            ><button class="b" id="play">▶ Ouvir</button
+            ><button class="b" data-pula="15">15s ↻</button>
+          </div>
+          <p>Sons de fundo</p>
+          <div class="row" id="sons"></div>
+        </div>
+        <div class="c list">
+          <h3>♡ Escolha sua meditação</h3>
+          <div id="lista"></div>
+        </div>
+        <div class="c pk">
+          <h3>✿ Rotina de autocuidado</h3>
+          <div id="rotina"></div>
+        </div>
+        <div class="c but">
+          <h3>☼ Pausa 5-4-3-2-1</h3>
+          <p id="sentido" aria-live="polite"></p>
+          <button class="b" id="prox">Começar</button>
+        </div>
+        <div class="c lil">
+          <h3>★ Pote da gratidão</h3>
+          <p>Guarde uma coisa boa de hoje.</p>
+          <input
+            type="text"
+            id="grat"
+            aria-label="Gratidão"
+            placeholder="Hoje sou grata por..."
+          /><button class="b" id="guardar">Guardar no pote</button>
+          <ul class="lista" id="pote"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner">
+      <h2>Meu planner 🗓</h2>
+      <div class="grid">
+        <div class="c">
+          <div class="topo">
+            <button class="b" id="ant" aria-label="Mês anterior">‹</button>
+            <h3 id="mes"></h3>
+            <button class="b" id="seg" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="cal" id="cal"></div>
+        </div>
+        <div class="c lil">
+          <h3 id="sel"></h3>
+          <ul id="planos"></ul>
+          <p id="registro"></p>
+          <input
+            type="text"
+            id="plano"
+            aria-label="Novo plano"
+            placeholder="O que você quer fazer?"
+          />
+          <div class="row">
+            <input type="time" id="hora" aria-label="Horário" /><button
+              class="b"
+              id="add"
+            >
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="praticas" style="background: #fff">
+      <h2>Escolha como quer se sentir</h2>
+      <div class="grid cards">
+        <div class="c lil">
+          <h3>Calma</h3>
+          <p>Meditações guiadas para desacelerar.</p>
+          <button class="b" data-med="1">Explorar</button>
+        </div>
+        <div class="c pk">
+          <h3>Energia</h3>
+          <p>Alongamento leve para começar bem o dia.</p>
+          <button class="b" data-med="0">Explorar</button>
+        </div>
+        <div class="c sage">
+          <h3>Descanso</h3>
+          <p>Sons e rotinas noturnas para dormir melhor.</p>
+          <button class="b" data-med="4">Explorar</button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contato">
+      <div class="flags" aria-hidden="true"></div>
+      <h2 style="margin: 0">Respire fundo. Comece hoje.</h2>
+      <p>Tudo de graça e do seu jeito.</p>
+      <div class="row" style="justify-content: center">
+        <input
+          type="text"
+          id="quem"
+          aria-label="Seu nome"
+          placeholder="Como quer ser chamada?"
+          style="max-width: 280px; color: var(--ink)"
+        /><button class="b r" id="criar">Criar meu cantinho</button>
+      </div>
+      <p id="bem" aria-live="polite"></p>
+      <p>© 2026 respira. · Seus registros ficam salvos só neste navegador.</p>
+    </footer>
+
+    <dialog id="pers" class="c">
+      <h3>Personalizar ⚙</h3>
+      <p>Seu nome<input type="text" id="pnome" /></p>
+      <p>
+        Meta de copos de água<input type="number" id="pmeta" min="1" max="20" />
+      </p>
+      <p>
+        Cores<select id="ptema">
+          <option value="">Ameixa</option>
+          <option value="mar">Oceano</option>
+          <option value="mata">Floresta</option>
+        </select>
+      </p>
+      <p>O que mostrar</p>
+      <div id="pblocos"></div>
+      <button class="b" id="fechar">Pronto</button>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
