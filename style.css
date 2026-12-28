@@ -1,0 +1,541 @@
+/* ===== Cores e base ===== */
+:root {
+  color-scheme: light;
+  --ink: #3b2a45;
+  --cream: #fbf3ec;
+  --rose: #e8a0a8;
+  --lilas: #d9cbe3;
+  --sage: #bfd3c1;
+  --butter: #f6dda4;
+  --pink: #f8dde0;
+  --muted: #7a6a82;
+  --noite: #43324f;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+.m {
+  font-family: Caveat, cursive;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+h2 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin-bottom: 28px;
+}
+h3 {
+  font-size: 1.35rem;
+}
+section,nav,
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 72px max(20px, calc((100% - 1200px) / 2));
+}
+
+/* ===== Menu ===== */
+nav {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav a,
+footer a {
+  color: inherit;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 500;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+.b {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.r {
+  background: var(--rose);
+  color: var(--ink);
+}
+.l {
+  background: var(--lilas);
+  color: var(--ink);
+}
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+.c {
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 0 #0004;
+  position: relative;
+}
+.c > * + * {
+  margin-top: 14px;
+}
+.sage {
+  background: var(--sage);
+}
+.lil {
+  background: var(--lilas);
+}
+.but {
+  background: var(--butter);
+}
+.pk {
+  background: var(--pink);
+}
+
+/* ===== Destaque inicial ===== */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 1.2rem;
+  max-width: 460px;
+  margin: 20px 0 28px;
+}
+.art {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.art svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Meu cantinho ===== */
+.night {
+  background: var(--noite);
+  color: var(--cream);
+  position: relative;
+}
+.night h2 {
+  margin: 0;
+}
+.flags {
+  height: 36px;
+  margin-bottom: 20px;
+  background:
+    linear-gradient(135deg, var(--rose) 50%, #0000 50%) 0 0/28px 28px,
+    linear-gradient(225deg, var(--butter) 50%, #0000 50%) 28px 0/56px 28px;
+  background-repeat: repeat-x;
+  border-top: 2px solid var(--cream);
+}
+label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #6d4c7d;
+  flex: none;
+}
+input[type="text"],
+textarea {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--lilas);
+  border-radius: 12px;
+  padding: 12px;
+}
+.orb {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+}
+.orb i {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--rose);
+  transition: transform 4s ease-in-out;
+}
+.big {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.cups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cups button {
+  height: 62px;
+  border: 2px solid var(--ink);
+  border-radius: 6px 6px 16px 16px;
+  background: #fff;
+}
+.cups .on {
+  background: #8fb8d8;
+}
+.moods {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.moods button {
+  font-size: 0.85rem;
+  text-align: center;
+}
+.moods b {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: auto;
+  font-size: 1.1rem;
+}
+.moods [aria-pressed="true"] b {
+  outline: 4px solid var(--ink);
+}
+.note {
+  transform: rotate(-3deg);
+  border: 0;
+  font-size: 1.8rem;
+  border-radius: 8px;
+}
+.win {
+  height: 300px;
+  border: 12px solid var(--cream);
+  border-radius: 180px 180px 8px 8px;
+  background: #2a3350;
+  position: relative;
+  overflow: hidden;
+}
+.win:before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0;
+  background: repeating-linear-gradient(
+    100deg,
+    #0000 0 37px,
+    #fff4 37px 39px,
+    #0000 39px 61px
+  );
+  mask: repeating-linear-gradient(#000 0 22px, #0000 22px 40px);
+  animation: chuva 1s linear infinite;
+}
+@keyframes chuva {
+  to {
+    transform: translateY(40px);
+  }
+}
+.win:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--cream), var(--cream)) 50% 0/8px 100% no-repeat,
+    linear-gradient(var(--cream), var(--cream)) 0 55%/100% 8px no-repeat;
+}
+.cat {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  width: 110px;
+  z-index: 1;
+}
+
+/* ===== Meditação ===== */
+progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--ink);
+}
+.list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.list button[aria-pressed="true"] {
+  background: var(--lilas);
+  font-weight: 700;
+}
+.chip {
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 4px 14px;
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+.cards .c {
+  border: 0;
+  box-shadow: none;
+}
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+}
+footer > * + * {
+  margin-top: 20px;
+}
+.lista li {
+  margin-left: 20px;
+}
+
+/* ===== Animações ===== */
+.b,
+.chip,
+.cups button,
+.moods b,
+.list button,
+.cal button,
+nav a {
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1),
+    box-shadow 0.2s,
+    background 0.25s,
+    color 0.25s;
+}
+.b {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 0 #0003;
+}
+.b:hover,
+.chip:hover,
+.cups button:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+.b:hover {
+  box-shadow: 0 8px 14px #3b2a4540;
+}
+.b:active,
+.chip:active,
+.cups button:active,
+.cal button:active {
+  transform: scale(0.92);
+  box-shadow: 0 1px 0 #0003;
+}
+.moods button:hover b {
+  transform: scale(1.15) rotate(-8deg);
+}
+.list button:hover {
+  background: var(--pink);
+  transform: translateX(6px);
+}
+nav a:hover {
+  display: inline-block;
+  transform: translateY(-2px);
+}
+.c {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.c:hover {
+  box-shadow: 0 12px 0 #0003;
+}
+.onda {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff8;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  animation: onda 0.5s ease-out forwards;
+}
+@keyframes onda {
+  to {
+    transform: scale(9);
+    opacity: 0;
+  }
+}
+.moods [aria-pressed="true"] b,
+.cups .on,
+input:checked {
+  animation: pulo 0.35s;
+}
+@keyframes pulo {
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* ===== Calendário ===== */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.cal button {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  position: relative;
+}
+.cal button:hover {
+  background: var(--lilas);
+  transform: scale(1.1);
+}
+.cal .hoje {
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+.cal [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+.cal .tem:after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+#planos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+#planos {
+  padding: 0;
+}
+input[type="time"] {
+  background: #fff;
+  border: 2px solid var(--lilas);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+/* ===== Temas e personalização ===== */
+[data-tema="mar"] {
+  --ink: #1f3a52;
+  --noite: #2c4a66;
+  --lilas: #cfe0ee;
+  --rose: #8fc3d6;
+  --muted: #587086;
+  --cream: #f2f8fb;
+}
+[data-tema="mata"] {
+  --ink: #2f4a3c;
+  --noite: #3b5a49;
+  --lilas: #dce8dc;
+  --rose: #e9b58b;
+  --muted: #5e6e65;
+  --cream: #f8f7ee;
+}
+dialog {
+  width: min(440px, 92vw);
+  max-height: 85vh;
+  overflow: auto;
+  margin: auto;
+}
+dialog::backdrop {
+  background: #0008;
+}
+input[type="number"],
+select {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--lilas);
+  border-radius: 12px;
+  padding: 10px;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.novo {
+  margin-top: 14px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .win:before {
+    animation: none;
+  }
+  .orb i {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
