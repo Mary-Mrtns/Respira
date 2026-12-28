@@ -68,85 +68,202 @@
     </section>
 
     <section class="night" id="cantinho">
-      <div class="flags" aria-hidden="true"></div>
-      <h2 id="oi">boa noite, como você está?</h2>
-      <p id="data" style="margin-bottom: 28px"></p>
-      <div class="grid">
-        <div class="c but">
-          <h3>Meu dia ☼</h3>
-          <progress
-            id="dp"
-            max="1"
-            value="0"
-            aria-label="Progresso do dia"
-          ></progress>
-          <ul class="lista" id="resumo"></ul>
+      <div class="topo-noite">
+        <div>
+          <h2 id="oi">boa noite, como você está?</h2>
+          <p id="data"></p>
         </div>
-        <div class="c">
-          <h3>Cuidados de hoje 🌿</h3>
-          <div id="cuidados"></div>
+        <svg class="flags" viewBox="0 0 480 80" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="#fbf3ec"
+            stroke-width="2"
+            d="M4 6Q240 70 476 6"
+          />
+          <path fill="#e8a0a8" d="M20 15h36l-18 34Z" />
+          <path fill="#f6dda4" d="M76 26h36l-18 34Z" />
+          <path fill="#bfd3c1" d="M132 33h36l-18 34Z" />
+          <path fill="#d9cbe3" d="M188 37h36l-18 34Z" />
+          <path fill="#e8a0a8" d="M244 38h36l-18 34Z" />
+          <path fill="#f6dda4" d="M300 35h36l-18 34Z" />
+          <path fill="#bfd3c1" d="M356 28h36l-18 34Z" />
+          <path fill="#d9cbe3" d="M412 17h36l-18 34Z" />
+        </svg>
+        <svg class="lua" viewBox="0 0 80 80" aria-hidden="true">
+          <path fill="#f6dda4" d="M52 8a34 34 0 1 0 22 52a28 28 0 0 1-22-52Z" />
+        </svg>
+      </div>
+      <div class="mural">
+        <div class="coluna">
+          <div class="c bloco">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="#8fb59a"
+                stroke="#3b2a45"
+                stroke-width="2"
+                d="M4 28C2 10 14 3 29 3C29 18 20 29 4 28ZM4 28L20 12"
+              />
+            </svg>
+            <h3>Cuidados de hoje</h3>
+            <div id="cuidados"></div>
+          </div>
+          <div class="bilhetes">
+            <p class="bilhete m">vá com<br />calma hoje</p>
+            <p class="bilhete rosa m">você já fez<br />bastante</p>
+          </div>
+          <svg class="enfeites" viewBox="0 0 320 110" aria-hidden="true">
+            <g stroke="#3b2a45" stroke-width="3">
+              <path
+                fill="#8fb59a"
+                d="M44 62C10 56 6 30 12 24c22 2 34 16 32 38Zm2 0c34-6 38-32 32-38-22 2-34 16-32 38Zm-1 0C28 38 34 10 45 3c13 9 17 37 0 59Z"
+              />
+              <path fill="#e8a0a8" d="M20 60h50l-8 42H28Z" />
+              <path fill="#fbf3ec" d="M126 50h58v26q0 24-29 24t-29-24Z" />
+              <rect
+                x="220"
+                y="82"
+                width="96"
+                height="18"
+                rx="4"
+                fill="#6d4c7d"
+              />
+              <rect
+                x="228"
+                y="64"
+                width="84"
+                height="18"
+                rx="4"
+                fill="#f6dda4"
+              />
+              <rect
+                x="222"
+                y="46"
+                width="90"
+                height="18"
+                rx="4"
+                fill="#bfd3c1"
+              />
+            </g>
+            <path
+              fill="none"
+              stroke="#fbf3ec"
+              stroke-width="6"
+              d="M184 58q20 0 16 16q-4 8-18 8"
+            />
+            <path
+              fill="none"
+              stroke="#fbf3ec"
+              stroke-width="3"
+              d="M144 40q-8-10 0-22m20 22q-8-10 0-22"
+            />
+            <path fill="#e8a0a8" d="M155 90c-20-12-8-28 0-15c8-13 20 3 0 15Z" />
+          </svg>
         </div>
-        <div class="c sage">
-          <h3>Pausa para respirar ♡</h3>
-          <div class="row" style="align-items: center; gap: 24px">
-            <div class="orb"><i id="bola"></i></div>
-            <div>
-              <div class="big" id="tempo">04:00</div>
-              <p id="fase" aria-live="polite">
-                inspire 4s · segure 4s · solte 6s
-              </p>
+        <div class="coluna">
+          <div class="c sage bloco">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="#e8a0a8"
+                stroke="#3b2a45"
+                stroke-width="2"
+                d="M16 29C-6 15 6 0 16 10C26 0 38 15 16 29Z"
+              />
+            </svg>
+            <h3>Pausa para respirar</h3>
+            <div class="pausa">
+              <div class="orb"><i id="bola"></i></div>
+              <div>
+                <div class="big" id="tempo">04:00</div>
+                <p id="fase" aria-live="polite">
+                  inspire 4s · segure 4s · solte 6s
+                </p>
+                <button class="b" id="resp">Começar</button>
+              </div>
             </div>
           </div>
-          <button class="b" id="resp">Começar</button>
-        </div>
-        <div class="c lil">
-          <h3>Minha água 💧</h3>
-          <div class="cups" id="copos"></div>
-          <p id="agua"></p>
-        </div>
-        <div class="c">
-          <h3>Como foi seu dia? ✦</h3>
-          <div class="moods" id="humor"></div>
-          <p id="hmsg" aria-live="polite"></p>
-        </div>
-        <div class="c">
-          <h3>Diário ♡</h3>
-          <textarea
-            id="diario"
-            rows="4"
-            aria-label="Diário"
-            placeholder="Uma coisa boa que aconteceu hoje foi..."
-          ></textarea>
-          <p id="salvo"></p>
-        </div>
-        <div>
-          <div class="win">
-            <svg class="cat" viewBox="0 0 110 56" aria-label="gatinho dormindo">
-              <symbol id="gato" viewBox="0 0 110 56">
-                <g fill="#f6dda4" stroke="#3b2a45" stroke-width="3">
-                  <path d="M30 53Q34 14 70 18q38 6 30 35Z" />
-                  <path
-                    d="M10 34l2-22l14 11q8-3 16 0l12-11l2 22q2 19-23 19Q8 53 10 34Z"
-                  />
-                </g>
-                <path
-                  fill="none"
-                  stroke="#3b2a45"
-                  stroke-width="2"
-                  d="M20 36q4 4 8 0m10 0q4 4 8 0"
-                />
-              </symbol>
-              <use href="#gato" />
+          <div class="c bloco">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="#e9b949"
+                stroke="#3b2a45"
+                stroke-width="2"
+                d="M16 2Q19 13 30 16Q19 19 16 30Q13 19 2 16Q13 13 16 2Z"
+              />
             </svg>
+            <h3>Como foi seu dia?</h3>
+            <div class="moods" id="humor"></div>
+            <p id="hmsg" aria-live="polite"></p>
           </div>
-          <p class="m" style="text-align: center; font-size: 1.8rem">
-            um chá quentinho?
-          </p>
+          <div class="c bloco">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="#e8a0a8"
+                stroke="#3b2a45"
+                stroke-width="2"
+                d="M16 29C-6 15 6 0 16 10C26 0 38 15 16 29Z"
+              />
+            </svg>
+            <h3>Diário</h3>
+            <textarea
+              id="diario"
+              rows="3"
+              aria-label="Diário"
+              placeholder="Uma coisa boa que aconteceu hoje foi..."
+            ></textarea>
+            <p id="salvo"></p>
+          </div>
         </div>
-        <div class="c but note m">vá com calma hoje ☕</div>
-        <div class="c note m" style="background: var(--rose)">
-          você já fez bastante ♡
+        <div class="coluna">
+          <div class="c lil bloco">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="#8fb8d8"
+                stroke="#3b2a45"
+                stroke-width="2"
+                d="M16 2C24 14 26 18 26 21a10 9 0 0 1-20 0C6 18 8 14 16 2Z"
+              />
+            </svg>
+            <h3>Minha água</h3>
+            <div class="cups" id="copos"></div>
+            <p id="agua"></p>
+          </div>
+          <div class="janela bloco">
+            <div class="win">
+              <svg
+                class="cat"
+                viewBox="0 0 110 56"
+                aria-label="gatinho dormindo"
+              >
+                <symbol id="gato" viewBox="0 0 110 56">
+                  <g fill="#f6dda4" stroke="#3b2a45" stroke-width="3">
+                    <path d="M30 53Q34 14 70 18q38 6 30 35Z" />
+                    <path
+                      d="M10 34l2-22l14 11q8-3 16 0l12-11l2 22q2 19-23 19Q8 53 10 34Z"
+                    />
+                  </g>
+                  <path
+                    fill="none"
+                    stroke="#3b2a45"
+                    stroke-width="2"
+                    d="M20 36q4 4 8 0m10 0q4 4 8 0"
+                  />
+                </symbol>
+                <use href="#gato" />
+              </svg>
+            </div>
+            <p class="m">um chá quentinho?</p>
+          </div>
         </div>
+      </div>
+      <div class="c but bloco meu-dia">
+        <h3>Meu dia</h3>
+        <progress
+          id="dp"
+          max="1"
+          value="0"
+          aria-label="Progresso do dia"
+        ></progress>
+        <ul id="resumo"></ul>
       </div>
     </section>
 
@@ -257,7 +374,22 @@
     </section>
 
     <footer id="contato">
-      <div class="flags" aria-hidden="true"></div>
+      <svg class="flags" viewBox="0 0 480 80" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="#fbf3ec"
+          stroke-width="2"
+          d="M4 6Q240 70 476 6"
+        />
+        <path fill="#e8a0a8" d="M20 15h36l-18 34Z" />
+        <path fill="#f6dda4" d="M76 26h36l-18 34Z" />
+        <path fill="#bfd3c1" d="M132 33h36l-18 34Z" />
+        <path fill="#d9cbe3" d="M188 37h36l-18 34Z" />
+        <path fill="#e8a0a8" d="M244 38h36l-18 34Z" />
+        <path fill="#f6dda4" d="M300 35h36l-18 34Z" />
+        <path fill="#bfd3c1" d="M356 28h36l-18 34Z" />
+        <path fill="#d9cbe3" d="M412 17h36l-18 34Z" />
+      </svg>
       <h2 style="margin: 0">Respire fundo. Comece hoje.</h2>
       <p>Tudo de graça e do seu jeito.</p>
       <div class="row" style="justify-content: center">

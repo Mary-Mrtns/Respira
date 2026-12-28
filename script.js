@@ -128,13 +128,13 @@ copos();
 
 /* ===== Humor ===== */
 const H = [
-  ["leve", "◡", "#bfd3c1", "Que bom. Aproveite essa leveza."],
-  ["feliz", "◠‿◠", "#f6dda4", "Que alegria! Guarde isso no pote."],
-  ["normal", "–", "#d9cbe3", "Dia comum também conta."],
-  ["cansada", "︶", "#e8a0a8", "Descansar também é se cuidar."],
+  ["leve", "M20 36q10 10 20 0", "#bfd3c1", "Que bom. Aproveite essa leveza."],
+  ["feliz", "M18 34q12 20 24 0Z", "#f6dda4", "Que alegria! Guarde isso no pote."],
+  ["normal", "M22 40h16", "#d9cbe3", "Dia comum também conta."],
+  ["cansada", "M22 42q8-4 16 0", "#e8a0a8", "Descansar também é se cuidar."],
   [
     "difícil",
-    "︵",
+    "M20 44q10-10 20 0",
     "#a9bfd6",
     "Sinto muito. Vá devagar e, se puder, converse com alguém de confiança.",
   ],
@@ -144,7 +144,7 @@ function humor() {
   $("#humor").replaceChildren(
     ...H.map((h, i) => {
       const b = document.createElement("button");
-      b.innerHTML = `<b style="background:${h[2]}">${h[1]}</b>${h[0]}`;
+      b.innerHTML = `<b style="background:${h[2]}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 23v3M40 23v3"/><path d="${h[1]}"/></svg></b>${h[0]}`;
       b.setAttribute("aria-pressed", i === s);
       b.onclick = () => {
         por("humor" + dia, i);
@@ -605,8 +605,8 @@ $("#agendar").onclick = () => {
 };
 
 /* ===== Personalização ===== */
-const blocos = $$("#cantinho .grid>*,#meditar .grid>*").filter((x) =>
-  x.querySelector("h3,.win"),
+const blocos = $$("#cantinho .bloco,#meditar .grid>*").filter((x) =>
+  x.querySelector("h3, .win"),
 );
 const titulo = (x) => x.querySelector("h3")?.textContent || "Janela com chuva";
 function aplicar() {

@@ -167,15 +167,6 @@ button {
 .night h2 {
   margin: 0;
 }
-.flags {
-  height: 36px;
-  margin-bottom: 20px;
-  background:
-    linear-gradient(135deg, var(--rose) 50%, #0000 50%) 0 0/28px 28px,
-    linear-gradient(225deg, var(--butter) 50%, #0000 50%) 28px 0/56px 28px;
-  background-repeat: repeat-x;
-  border-top: 2px solid var(--cream);
-}
 label {
   display: flex;
   gap: 12px;
@@ -537,5 +528,200 @@ select {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ===== Menu (ajuste) ===== */
+nav a:not(.b),
+nav button {
+  font:
+    700 1.35rem Caveat,
+    cursive;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 99px;
+  display: inline-block;
+}
+nav a:not(.b):hover,
+nav button:hover {
+  background: var(--lilas);
+}
+nav div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Meu cantinho igual ao Figma ===== */
+#cantinho {
+  padding: 32px max(20px, calc((100% - 1328px) / 2)) 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #f6dda4 2px, #0000 3px) 30px 90px / 310px 270px,
+    var(--noite);
+}
+.topo-noite {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.topo-noite h2 {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+}
+.flags {
+  width: min(480px, 100%);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.lua {
+  width: 74px;
+}
+.mural {
+  display: grid;
+  grid-template-columns: 360fr 480fr 408fr;
+  gap: 40px;
+  align-items: start;
+}
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+.ico {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+.item button {
+  opacity: 0;
+}
+.item:hover button,
+.item button:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .item button {
+    opacity: 0.6;
+  }
+}
+#cantinho input.novo {
+  background: none;
+  border: 0;
+  border-bottom: 2px dashed var(--lilas);
+  border-radius: 0;
+  padding: 6px 0;
+}
+.pausa {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.pausa p {
+  font-size: 0.85rem;
+  margin: 8px 0 12px;
+}
+.cups {
+  padding: 0 8px;
+  gap: 14px 24px;
+}
+.cups button {
+  background: var(--cream);
+  border-radius: 12px;
+}
+.moods svg {
+  width: 52px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+#diario {
+  border: 0;
+  border-radius: 0;
+  resize: vertical;
+  line-height: 40px;
+  padding: 0;
+  background: repeating-linear-gradient(#0000 0 38px, var(--lilas) 38px 40px)
+    local;
+}
+.janela {
+  background: #7a6390;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 28px 28px 10px;
+  box-shadow: 0 8px 0 #0004;
+  text-align: center;
+}
+.janela .win {
+  height: 330px;
+  border-width: 0 0 12px;
+}
+.janela p {
+  font-size: 1.8rem;
+  margin-top: 8px;
+}
+.bilhetes {
+  display: flex;
+  gap: 24px;
+}
+.bilhete {
+  flex: 1;
+  position: relative;
+  color: var(--ink);
+  background: #f6dda4;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  padding: 28px 18px;
+  min-height: 140px;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+  box-shadow: 0 6px 0 #0004;
+}
+.bilhete.rosa {
+  background: #e8a0a8;
+  transform: rotate(2deg);
+  margin-top: 16px;
+}
+.bilhete::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 33px);
+  width: 66px;
+  height: 22px;
+  background: #fbf3ecb0;
+}
+.enfeites {
+  width: 100%;
+  max-width: 340px;
+}
+.meu-dia {
+  margin-top: 40px;
+}
+#resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+#resumo li {
+  background: var(--cream);
+  border-radius: 99px;
+  padding: 4px 14px;
+}
+@media (max-width: 900px) {
+  .mural {
+    grid-template-columns: 1fr;
   }
 }
