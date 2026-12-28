@@ -129,7 +129,12 @@ copos();
 /* ===== Humor ===== */
 const H = [
   ["leve", "M20 36q10 10 20 0", "#bfd3c1", "Que bom. Aproveite essa leveza."],
-  ["feliz", "M18 34q12 20 24 0Z", "#f6dda4", "Que alegria! Guarde isso no pote."],
+  [
+    "feliz",
+    "M18 34q12 20 24 0Z",
+    "#f6dda4",
+    "Que alegria! Guarde isso no pote.",
+  ],
   ["normal", "M22 40h16", "#d9cbe3", "Dia comum também conta."],
   ["cansada", "M22 42q8-4 16 0", "#e8a0a8", "Descansar também é se cuidar."],
   [
@@ -626,13 +631,13 @@ blocos.forEach((x) => {
     por("ocultos", f);
     aplicar();
   };
-  l.append(c, n);
+  l.append(n.replace(/^[^\p{L}]+/u, ""), c);
   $("#pblocos").append(l);
 });
 $("#abrir").onclick = () => {
   $("#pnome").value = ler("nome", "");
   $("#pmeta").value = ler("meta", 8);
-  $("#ptema").value = ler("tema", "");
+  $(`[name=ptema][value="${ler("tema", "")}"]`).checked = true;
   $("#pers").showModal();
 };
 $("#fechar").onclick = () => $("#pers").close();
@@ -644,10 +649,19 @@ $("#pmeta").onchange = (e) => {
   por("meta", Math.min(20, Math.max(1, +e.target.value || 8)));
   copos();
 };
-$("#ptema").onchange = (e) => {
-  por("tema", e.target.value);
-  aplicar();
-};
+$$("[name=ptema]").forEach((radio) => {
+  radio.onchange = (e) => {
+    por("tema", e.target.value);
+    aplicar();
+  };
+});
+$$("[data-passo]").forEach((botao) => {
+  botao.onclick = () => {
+    $("#pmeta").value = +$("#pmeta").value + +botao.dataset.passo;
+    $("#pmeta").dispatchEvent(new Event("change"));
+    $("#pmeta").value = ler("meta", 8);
+  };
+});
 ["click", "input", "change"].forEach((t) =>
   document.addEventListener(t, () => setTimeout(atualizar)),
 );

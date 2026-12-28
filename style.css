@@ -725,3 +725,108 @@ nav div {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Menu de personalizar ===== */
+#pers {
+  padding: 28px;
+  width: min(500px, 94vw);
+}
+#pers::backdrop {
+  background: #2a1d33b0;
+  backdrop-filter: blur(4px);
+}
+#pers[open] {
+  animation: surgir 0.3s ease-out;
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+}
+#pers h3 {
+  font:
+    700 2.2rem Caveat,
+    cursive;
+}
+#pers .campo {
+  display: block;
+  font-weight: 700;
+  margin: 20px 0 8px;
+}
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.passo button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--lilas);
+  font-size: 1.5rem;
+}
+.passo input[type="number"] {
+  width: 90px;
+  text-align: center;
+  font-weight: 700;
+}
+.temas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.temas label {
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 2px solid var(--lilas);
+  border-radius: 16px;
+  background: #fff;
+}
+.temas label:has(:checked) {
+  border-color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.temas input {
+  position: absolute;
+  opacity: 0;
+}
+.temas label:has(:focus-visible) {
+  outline: 3px solid var(--rose);
+}
+.temas i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+#pblocos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+}
+#pblocos label {
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+#pblocos input {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 99px;
+  background: #cfc6d6 radial-gradient(circle, #fff 8px, #0000 9px) left / 24px
+    24px no-repeat;
+  transition: background 0.25s;
+  cursor: pointer;
+}
+#pblocos input:checked {
+  background-color: var(--ink);
+  background-position: right;
+}
+#fechar {
+  width: 100%;
+}

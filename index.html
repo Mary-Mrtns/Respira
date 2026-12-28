@@ -405,20 +405,44 @@
       <p>© 2026 respira. · Seus registros ficam salvos só neste navegador.</p>
     </footer>
 
-    <dialog id="pers" class="c">
-      <h3>Personalizar ⚙</h3>
-      <p>Seu nome<input type="text" id="pnome" /></p>
-      <p>
-        Meta de copos de água<input type="number" id="pmeta" min="1" max="20" />
-      </p>
-      <p>
-        Cores<select id="ptema">
-          <option value="">Ameixa</option>
-          <option value="mar">Oceano</option>
-          <option value="mata">Floresta</option>
-        </select>
-      </p>
-      <p>O que mostrar</p>
+    <dialog id="pers" class="c" aria-labelledby="ptitulo">
+      <h3 id="ptitulo">Deixe com a sua cara ✦</h3>
+      <label class="campo" for="pnome">Como quer ser chamada?</label>
+      <input type="text" id="pnome" placeholder="Seu nome" />
+      <p class="campo">Meta de copos de água</p>
+      <div class="passo">
+        <button type="button" data-passo="-1" aria-label="Diminuir meta">
+          −</button
+        ><input
+          type="number"
+          id="pmeta"
+          min="1"
+          max="20"
+          aria-label="Meta de copos"
+        /><button type="button" data-passo="1" aria-label="Aumentar meta">
+          +
+        </button>
+      </div>
+      <p class="campo">Cores</p>
+      <div class="temas">
+        <label
+          ><input type="radio" name="ptema" value="" /><i
+            style="background: #43324f"
+          ></i
+          >Ameixa</label
+        ><label
+          ><input type="radio" name="ptema" value="mar" /><i
+            style="background: #2c4a66"
+          ></i
+          >Oceano</label
+        ><label
+          ><input type="radio" name="ptema" value="mata" /><i
+            style="background: #3b5a49"
+          ></i
+          >Floresta</label
+        >
+      </div>
+      <p class="campo">O que mostrar no site</p>
       <div id="pblocos"></div>
       <button class="b" id="fechar">Pronto</button>
     </dialog>
